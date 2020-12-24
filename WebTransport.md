@@ -21,6 +21,6 @@ WebTransportモードでない場合は、自分で値を設定しなければ�
 
 ### IDが2となるStreamの扱い
 
-WebTransportでは、クライアントはIDが2のStreamを作成し、そこでClientIndication(origin, path)を送信する使用になっています。
+WebTransportでは、クライアントはIDが2のStreamを作成し、そこでClientIndication(origin, path)を送信する仕様になっています。
 requiemをWebTransportモードで動作させている場合は、自動的にこのstreamでの受信データを制御し、ハンドラのhandle_init関数にこのデータを渡します。
 
