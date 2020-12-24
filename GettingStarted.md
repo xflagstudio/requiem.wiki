@@ -31,7 +31,7 @@ config :my_app, MyApp.MyHandler,
 ```
 
 このように設定していきます。configのパラメタータはもっとたくさん存在しますが、
-ここでは説明を省略します。詳しくは[Configuration](https://github.com/lyokato/requiem/wiki/Config)を参照してください。
+ここでは説明を省略します。詳しくは[Configuration](https://github.com/xflagstudio/requiem/wiki/Configuration)を参照してください。
 
 ## Put your handler into your application supervisor
 
@@ -101,7 +101,7 @@ end
 ```
 
 ただし、この実装は**stream_id**の値によっては失敗する可能性があります。
-詳しくは[Stream](https://github.com/lyokato/requiem/wiki/Stream)を参照してください。
+詳しくは[Stream](https://github.com/xflagstudio/requiem/wiki/Stream)を参照してください。
 
 もう少し色々足してみましょう。
 
@@ -212,4 +212,4 @@ config :my_app, MyApp.MyHandler,
 ```
 
 各種コールバックの詳細、ここから呼べる様々な関数について、
-詳しくは[Handler](https://github.com/lyokato/requiem/wiki/Handler)を参照してください。
+詳しくは[Handler](https://github.com/xflagstudio/requiem/wiki/Handler)を参照してください。
