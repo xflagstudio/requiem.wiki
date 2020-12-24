@@ -1,5 +1,5 @@
 
-基本的には、ハンドラ上で`handle_stream/4`コールバック関数と、`stream_send/2`関数を意識するだけです。
+Streamに関する扱いですが、基本的には、ハンドラ上で`handle_stream/4`コールバック関数と、`stream_send/2`関数を意識するだけです。
 
 ```elixir
 @impl Requiem
