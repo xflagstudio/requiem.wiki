@@ -1,4 +1,6 @@
-## How to set
+あとで英語になおす
+
+## Setup
 
 `config/config.exs`や、`config/releases.exs`といったconfigファイルに対し、
 以下のように記述していくことで、requiemの設定を行うことが出来ます。
