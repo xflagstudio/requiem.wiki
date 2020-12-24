@@ -1,1 +1,54 @@
-aa
+
+基本的には、ハンドラ上で`handle_stream/4`コールバック関数と、`stream_send/2`関数を意識するだけです。
+
+```elixir
+@impl Requiem
+def handle_stream(stream_id, data, conn, state) do
+  stream_send(stream_id, data)
+  {:ok, conn, state}
+end
+```
+
+ただし、stream_idには気をつける必要があります。
+
+上の例は失敗する可能性があります。
+
+stream_idは
+
+- clientとserverのどちらが作ったか
+- 双方向か単方向か
+
+で下位ビットが変わります。
+
+clientが作った単方向ストリームに対して、send_streamでデータを送信しようとすると例外が発生します。
+
+2つのユーティリティを紹介します。
+
+## Requiem.QUIC.StreamId
+
+```elixir
+# 双方向かどうかを確認
+Requiem.QUIC.StreamId.is_bidi(stream_id)
+# 単方向かどうかを確認
+Requiem.QUIC.StreamId.is_uni(stream_id)
+# サーバーが作ったものかどうかを確認
+Requiem.QUIC.StreamId.is_server_initiated(stream_id)
+# クライアントが作ったものかどうかを確認
+Requiem.QUIC.StreamId.is_client_initiated(stream_id)
+```
+
+## Requiem.ConenctionState
+
+`create_new_stream_id/2`を利用することで、
+適切なstream_idを新規に生成することが可能です。
+
+第荷引数には、双方向なら`:bidi`, 単方向なら`:uni`を指定します。
+
+```elixir
+@impl Requiem
+def handle_stream(stream_id, data, conn, state) do
+  {new_stream_id, new_conn} = Requiem.ConnectionState.create_new_stream_id(conn, :bidi)
+  send_stream(new_stream_id, "Hello")
+  {:ok, new_conn, state}
+end
+```
