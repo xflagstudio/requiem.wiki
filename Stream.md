@@ -26,6 +26,8 @@ clientが作った単方向ストリームに対して、send_streamでサーバ
 
 ## Requiem.QUIC.StreamId
 
+以下のようにして、stream_idの性質をチェックすることが可能です。
+
 ```elixir
 # 双方向かどうかを確認
 Requiem.QUIC.StreamId.is_bidi(stream_id)
