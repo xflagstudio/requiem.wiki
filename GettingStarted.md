@@ -1,0 +1,215 @@
+あとで英語になおす
+
+## Define your own handler
+
+まずはとくにかく自分のハンドラを定義しましょう。
+
+以下のようにuse Requiemのラインを記述します。
+
+`lib/my_app/my_handler.ex`
+
+```elixir
+defmodule MyApp.MyHandler do
+  use Requiem, otp_app: :my_app
+end
+```
+
+## Configuration
+
+configファイルを用意します。
+`config/config.exs`か、`config/releases.exs`に、
+以下のように記述していきます。
+
+```elixir
+config :my_app, MyApp.MyHandler,
+  web_transport: true,
+  port: 443,
+  quic_cert_chain: "cert/cert.pem",
+  quic_priv_key: "cert/priv.pem",
+  quic_initial_max_streams_uni: 1,
+  quic_initial_max_streams_bidi: 1
+```
+
+このように設定していきます。configのパラメタータはもっとたくさん存在しますが、
+ここでは説明を省略します。詳しくは[Configuration](https://github.com/lyokato/requiem/wiki/Config)を参照してください。
+
+## Put your handler into your application supervisor
+
+アプリケーションを起動するときに、Supervisorのchld_spec定義の中に
+先程作ったハンドラモジュールを含めておきましょう。
+
+`lib/my_app/application.ex`
+
+```elixir
+defmodule MyApp do
+  use Application
+
+  def start(_type, _args) do
+    [
+      # ...,
+      MyApp.MyHandler
+    ]
+    |> Supervisor.start_link([
+      strategy: :one_for_one,
+      name: MyApp.Supervisor
+    ])
+  end
+end
+```
+
+それではアプリケーションを起動してみましょう。
+
+```elixir
+mix run --no-halt
+```
+
+## Handler callbacks
+
+configなどの設定値に問題が無ければ、これでアプリケーションが起動しますが、このままでは何の役にも立ちません。
+Handlerにコールバックを記述していないからです。
+
+送られてきたデータを標準出力にプリントするだけの実装をしてみましょう。
+
+`lib/my_app/my_handler.ex`
+
+```elixir
+defmodule MyApp.MyHandler do
+  use Requiem, otp_app: :my_app
+
+  @Requiem
+  def handle_stream(_stream_id, data, conn, state) do
+    IO.puts(data)
+    {:ok, conn, state}
+  end
+
+end
+```
+
+もし、データをそのまま相手に送り返すエコーサーバーが作りたいなら以下のように書くことができます。
+
+```elixir
+defmodule MyApp.MyHandler do
+  use Requiem, otp_app: :my_app
+
+  @Requiem
+  def handle_stream(stream_id, data, conn, state) do
+    stream_send(stream_id, data)
+    {:ok, conn, state}
+  end
+
+end
+```
+
+ただし、この実装は**stream_id**の値によっては失敗する可能性があります。
+詳しくは[Stream](https://github.com/lyokato/requiem/wiki/Stream)を参照してください。
+
+もう少し色々足してみましょう。
+
+```elixir
+defmodule MyApp.MyHandler do
+  use Requiem, otp_app: :my_app
+
+  @Requiem
+  def init(conn, client) do
+    {:ok, conn, %{}}
+  end
+
+  @Requiem
+  def handle_stream(stream_id, data, conn, state) do
+    stream_send(stream_id, data)
+    {:ok, conn, state}
+  end
+
+  @Requiem
+  def handle_info(request, conn, state) do
+    {:noreply, conn, state}
+  end
+
+  @Requiem
+  def handle_cast(request, conn, state) do
+    {:noreply, conn, state}
+  end
+
+  @Requiem
+  def handle_call(request, from, conn, state) do
+    {:reply, :ok, conn, state}
+  end
+
+  @Requiem
+  def terminate(_reason, _conn, _state) do
+    :ok
+  end
+
+end
+```
+
+GenServerに慣れた方であれば、おなじみの名前が並んでいます。
+**conn**や**client**という見たことがないパラメータがありますが、それ以外の部分については、
+どんな挙動をするか想像が付くのではないでしょうか。
+
+`init/2`や`terminate/3`で初期化や終了の処理をフック出来たり、
+`handle_info/3`, `handle_cast/3`, `handle_call/4`でプロセス間メッセージの受信が出来たりします。
+
+
+また、`handle_dgram/3`によって、受信したデータグラムを扱うことが可能です。送信する場合は`dgram_send/1`を使います。
+
+
+```elixir
+defmodule MyApp.MyHandler do
+  use Requiem, otp_app: :my_app
+
+  @Requiem
+  def init(conn, client) do
+    {:ok, conn, %{}}
+  end
+
+  @Requiem
+  def handle_stream(stream_id, data, conn, state) do
+    stream_send(stream_id, data)
+    {:ok, conn, state}
+  end
+
+  @Requiem
+  def handle_dgram(data, conn, state) do
+    dgram_send(data)
+    {:ok, conn, state}
+  end
+
+  @Requiem
+  def handle_info(request, conn, state) do
+    {:noreply, conn, state}
+  end
+
+  @Requiem
+  def handle_cast(request, conn, state) do
+    {:noreply, conn, state}
+  end
+
+  @Requiem
+  def handle_call(request, from, conn, state) do
+    {:reply, :ok, conn, state}
+  end
+
+  @Requiem
+  def terminate(_reason, _conn, _state) do
+    :ok
+  end
+
+end
+```
+
+データグラムを利用するには、**quic_enable_dgram**のコンフィグをtrueにしておく必要があります
+
+```elixir
+config :my_app, MyApp.MyHandler,
+  web_transport: true,
+  port: 443,
+  quic_cert_chain: "cert/cert.pem",
+  quic_priv_key: "cert/priv.pem",
+  quic_initial_max_streams_uni: 1,
+  quic_initial_max_streams_bidi: 1,
+  quic_enable_dgram: true
+```
+
+各種コールバックの詳細、ここから呼べる様々な関数について、
+詳しくは[Handler](https://github.com/lyokato/requiem/wiki/Handler)を参照してください。
