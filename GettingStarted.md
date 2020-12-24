@@ -76,7 +76,7 @@ Handlerにコールバックを記述していないからです。
 defmodule MyApp.MyHandler do
   use Requiem, otp_app: :my_app
 
-  @Requiem
+  @impl Requiem
   def handle_stream(_stream_id, data, conn, state) do
     IO.puts(data)
     {:ok, conn, state}
@@ -91,7 +91,7 @@ end
 defmodule MyApp.MyHandler do
   use Requiem, otp_app: :my_app
 
-  @Requiem
+  @impl Requiem
   def handle_stream(stream_id, data, conn, state) do
     stream_send(stream_id, data)
     {:ok, conn, state}
@@ -109,33 +109,33 @@ end
 defmodule MyApp.MyHandler do
   use Requiem, otp_app: :my_app
 
-  @Requiem
+  @impl Requiem
   def init(conn, client) do
     {:ok, conn, %{}}
   end
 
-  @Requiem
+  @impl Requiem
   def handle_stream(stream_id, data, conn, state) do
     stream_send(stream_id, data)
     {:ok, conn, state}
   end
 
-  @Requiem
+  @impl Requiem
   def handle_info(request, conn, state) do
     {:noreply, conn, state}
   end
 
-  @Requiem
+  @impl Requiem
   def handle_cast(request, conn, state) do
     {:noreply, conn, state}
   end
 
-  @Requiem
+  @impl Requiem
   def handle_call(request, from, conn, state) do
     {:reply, :ok, conn, state}
   end
 
-  @Requiem
+  @impl Requiem
   def terminate(_reason, _conn, _state) do
     :ok
   end
@@ -158,39 +158,39 @@ GenServerに慣れた方であれば、おなじみの名前が並んでいま�
 defmodule MyApp.MyHandler do
   use Requiem, otp_app: :my_app
 
-  @Requiem
+  @impl Requiem
   def init(conn, client) do
     {:ok, conn, %{}}
   end
 
-  @Requiem
+  @impl Requiem
   def handle_stream(stream_id, data, conn, state) do
     stream_send(stream_id, data)
     {:ok, conn, state}
   end
 
-  @Requiem
+  @impl Requiem
   def handle_dgram(data, conn, state) do
     dgram_send(data)
     {:ok, conn, state}
   end
 
-  @Requiem
+  @impl Requiem
   def handle_info(request, conn, state) do
     {:noreply, conn, state}
   end
 
-  @Requiem
+  @impl Requiem
   def handle_cast(request, conn, state) do
     {:noreply, conn, state}
   end
 
-  @Requiem
+  @impl Requiem
   def handle_call(request, from, conn, state) do
     {:reply, :ok, conn, state}
   end
 
-  @Requiem
+  @impl Requiem
   def terminate(_reason, _conn, _state) do
     :ok
   end
