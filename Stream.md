@@ -42,7 +42,7 @@ Requiem.QUIC.StreamId.is_client_initiated(stream_id)
 `create_new_stream_id/2`を利用することで、
 適切なstream_idを新規に生成することが可能です。
 
-第荷引数には、双方向なら`:bidi`, 単方向なら`:uni`を指定します。
+第二引数には、双方向なら`:bidi`, 単方向なら`:uni`を指定します。
 
 ```elixir
 @impl Requiem
