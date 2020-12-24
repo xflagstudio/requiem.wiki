@@ -31,13 +31,13 @@ clientが作った単方向ストリームに対して、send_streamでサーバ
 
 ```elixir
 # 双方向かどうかを確認
-Requiem.QUIC.StreamId.is_bidi(stream_id)
+Requiem.QUIC.StreamId.is_bidi?(stream_id)
 # 単方向かどうかを確認
-Requiem.QUIC.StreamId.is_uni(stream_id)
+Requiem.QUIC.StreamId.is_uni?(stream_id)
 # サーバーが作ったものかどうかを確認
-Requiem.QUIC.StreamId.is_server_initiated(stream_id)
+Requiem.QUIC.StreamId.is_server_initiated?(stream_id)
 # クライアントが作ったものかどうかを確認
-Requiem.QUIC.StreamId.is_client_initiated(stream_id)
+Requiem.QUIC.StreamId.is_client_initiated?(stream_id)
 ```
 
 ## Requiem.ConenctionState
