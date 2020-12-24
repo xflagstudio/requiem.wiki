@@ -24,3 +24,10 @@ WebTransportモードでない場合は、自分で値を設定しなければ�
 WebTransportでは、クライアントはIDが2のStreamを作成し、そこでClientIndication(origin, path)を送信する仕様になっています。
 requiemをWebTransportモードで動作させている場合は、自動的にこのstreamでの受信データを制御し、ハンドラのhandle_init関数にこのデータを渡します。
 
+### quic_initial_max_streams_uni
+
+上記のように、クライアントがストリームを最低一つ利用することになり、また、そのストリームは単一方向です。
+そのため、quic_initial_max_streams_uniのコンフィグ値が1より大きい数字になっている必要があります。
+
+WebTransportモードのときに、この数値が0担っていた場合は例外を飛ばします。
+
