@@ -21,6 +21,8 @@ stream_idは
 
 で下位ビットが変わります。
 
+(参照: https://tools.ietf.org/html/draft-ietf-quic-transport-33#section-2.1)
+
 clientが作った単方向ストリームに対して、send_streamでサーバー側からデータを送信しようとすると例外が発生します。
 
 2つのユーティリティを紹介します。
