@@ -42,6 +42,13 @@ Requiem.StreamId.is_server_initiated?(stream_id)
 Requiem.StreamId.is_client_initiated?(stream_id)
 ```
 
+読み込みが出来るか、書き込みが出来るかを知りたいだけなら、以下のようにも書くことができます。
+
+```elixir
+Requiem.StreamId.is_readable?(stream_id)
+Requiem.StreamId.is_writable?(stream_id)
+```
+
 ## Requiem.ConenctionState
 
 `create_new_stream_id/2`を利用することで、
