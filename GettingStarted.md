@@ -1,5 +1,15 @@
 あとで英語になおす
 
+## リソースの準備
+
+サーバーを用意し、任意のドメインでそのサーバーにアクセスできるよう、DNSの設定を済ませておいてください。
+
+また、そのドメインで利用する証明書チェーンと秘密鍵のpemファイルを準備してください。
+
+一般的なWebサーバーでTLSを扱うときと同じ手順で大丈夫です。
+
+また、今回使うポートを決め、そのポート経由でサーバーにアクセスできるようにファイヤーウォールなどの設定も済ませておいてください。
+
 ## Define your own handler
 
 まずはとくにかく自分のハンドラを定義しましょう。
@@ -21,13 +31,22 @@ configファイルを用意します。
 以下のように記述していきます。
 
 ```elixir
+import Config
+
 config :my_app, MyApp.MyHandler,
-  web_transport: true,
   port: 443,
-  quic_cert_chain: "cert/cert.pem",
-  quic_priv_key: "cert/priv.pem",
-  quic_initial_max_streams_uni: 1,
-  quic_initial_max_streams_bidi: 1
+  cert_chain: System.get_env("CERT_FILE"),
+  priv_key: System.get_env("PRIV_KEY"),
+  initial_max_data: 10_000_000,
+  max_udp_payload_size: 1350,
+  initial_max_stream_data_bidi_local: 1_000_000,
+  initial_max_stream_data_bidi_remote: 1_000_000,
+  initial_max_stream_data_uni: 1_000_000,
+  initial_max_streams_uni: 10,
+  initial_max_streams_bidi: 10,
+  disable_active_migration: true,
+  enable_early_data: true,
+  enable_dgram: true
 ```
 
 このように設定していきます。configのパラメタータはもっとたくさん存在しますが、
