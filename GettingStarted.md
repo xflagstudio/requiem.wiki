@@ -48,7 +48,6 @@ config :my_app, MyApp.MyHandler,
   initial_max_streams_bidi: 10,
   disable_active_migration: true,
   enable_early_data: true,
-  enable_dgram: true
 ```
 
 このように設定していきます。configのパラメタータはもっとたくさん存在しますが、
@@ -223,13 +222,20 @@ end
 
 ```elixir
 config :my_app, MyApp.MyHandler,
-  web_transport: true,
   port: 443,
-  quic_cert_chain: "cert/cert.pem",
-  quic_priv_key: "cert/priv.pem",
-  quic_initial_max_streams_uni: 1,
-  quic_initial_max_streams_bidi: 1,
-  quic_enable_dgram: true
+  cert_chain: System.get_env("CERT"),
+  priv_key: System.get_env("PRIV_KEY"),
+  max_idle_timeout: 50000,
+  initial_max_data: 10_000_000,
+  max_udp_payload_size: 1350,
+  initial_max_stream_data_bidi_local: 1_000_000,
+  initial_max_stream_data_bidi_remote: 1_000_000,
+  initial_max_stream_data_uni: 1_000_000,
+  initial_max_streams_uni: 10,
+  initial_max_streams_bidi: 10,
+  disable_active_migration: true,
+  enable_early_data: true,
+  enable_dgram: true
 ```
 
 各種コールバックの詳細、ここから呼べる様々な関数について、
