@@ -30,6 +30,8 @@ configファイルを用意します。
 `config/config.exs`か、`config/releases.exs`に、
 以下のように記述していきます。
 
+証明書は、環境変数経由で指定できるようにしておきます。
+
 ```elixir
 import Config
 
@@ -79,7 +81,7 @@ end
 それではアプリケーションを起動してみましょう。
 
 ```elixir
-mix run --no-halt
+CERT_FILE=/path/to/cert PRIV_KEY=/path/to/priv_key mix run --no-halt
 ```
 
 ## Handler callbacks
