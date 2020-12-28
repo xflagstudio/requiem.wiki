@@ -218,7 +218,7 @@ defmodule MyApp.MyHandler do
 end
 ```
 
-データグラムを利用するには、**quic_enable_dgram**のコンフィグをtrueにしておく必要があります
+データグラムを利用するには、**enable_dgram**のコンフィグをtrueにしておく必要があります
 
 ```elixir
 config :my_app, MyApp.MyHandler,
