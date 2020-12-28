@@ -17,7 +17,7 @@ WebTransportモードと、そうでないときの挙動の違いは以下に�
 
 WebTransportモードのときは、quic_application_protosのコンフィギュレーションの値が自動で`wq-vvv-01`に設定されます。
 
-WebTransportモードでない場合は、自分で値を設定しなければなりません。
+WebTransportモードでない場合は、自分で任意の値を設定しなければなりません。
 
 ### IDが2となるStreamの扱い
 
