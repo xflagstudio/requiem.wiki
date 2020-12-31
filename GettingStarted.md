@@ -55,7 +55,7 @@ config :my_app, MyApp.MyHandler,
 
 ## Put your handler into your application supervisor
 
-アプリケーションを起動するときに、Supervisorのchld_spec定義の中に
+アプリケーションを起動するときに、Supervisorのchild_spec定義の中に
 先程作ったハンドラモジュールを含めておきましょう。
 
 `lib/my_app/application.ex`
