@@ -1,4 +1,3 @@
-あとで英語になおす
 
 ## Resource preparation
 
