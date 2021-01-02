@@ -1,20 +1,20 @@
 あとで英語になおす
 
-## リソースの準備
+## Resource preparation
 
-サーバーを用意し、任意のドメインでそのサーバーにアクセスできるよう、DNSの設定を済ませておいてください。
+Prepare a server and set up DNS so that you can access the server with your domain name.
 
-また、そのドメインで利用する証明書チェーンと秘密鍵のpemファイルを準備してください。
+Also, prepare the certificate chain and private key pem file to be used for that domain name.
 
-一般的なWebサーバーでTLSを扱うときと同じ手順で大丈夫です。
+You can follow the same procedure as when dealing with TLS on a typical web server.
 
-また、今回使うポートを決め、そのポート経由でサーバーにアクセスできるようにファイヤーウォールなどの設定も済ませておいてください。
+Also, decide the port to use this time, and set the firewall etc. so that you can access the server via that port.
 
 ## Define your own handler
 
-まずはとくにかく自分のハンドラを定義しましょう。
+First of all, let's define your own handler.
 
-以下のようにuse Requiemのラインを記述します。
+Write the `use Requiem` line as follows.
 
 `lib/my_app/my_handler.ex`
 
@@ -26,11 +26,11 @@ end
 
 ## Configuration
 
-configファイルを用意します。
-`config/config.exs`か、`config/releases.exs`に、
-以下のように記述していきます。
+Prepare the config file.
+In `config/config.exs` or `config/releases.exs`,
+Write as follows.
 
-証明書は、環境変数経由で指定できるようにしておきます。
+Make sure that the certificate can be specified via an environment variable.
 
 ```elixir
 import Config
