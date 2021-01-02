@@ -49,8 +49,7 @@ config :my_app, MyApp.MyHandler,
   enable_early_data: true,
 ```
 
-このように設定していきます。configのパラメタータはもっとたくさん存在しますが、
-ここでは説明を省略します。詳しくは[Configuration](https://github.com/xflagstudio/requiem/wiki/Configuration)を参照してください。
+Set it like this. There are many more parameters for config, but I won't explain them here. See [Configuration](https://github.com/xflagstudio/requiem/wiki/Configuration) for details.
 
 ## Put your handler into your application supervisor
 
