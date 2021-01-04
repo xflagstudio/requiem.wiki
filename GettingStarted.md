@@ -1,5 +1,5 @@
 
-## Resource preparation
+### Resource preparation
 
 Prepare a server and set up DNS so that you can access the server with your domain name.
 
@@ -23,7 +23,7 @@ defmodule MyApp.MyHandler do
 end
 ```
 
-## Configuration
+### Configuration
 
 Prepare the config file.
 In `config/config.exs` or `config/releases.exs`,
@@ -52,7 +52,7 @@ config :my_app, MyApp.MyHandler,
 
 Set it like this. There are many more parameters for config, but I won't explain them here. See [Configuration](https://github.com/xflagstudio/requiem/wiki/Configuration) for details.
 
-## Put your handler into your application supervisor
+### Put your handler into your application supervisor
 
 When you start the application, include the handler module that you just created in the child_spec definition of Supervisor.
 
@@ -81,7 +81,7 @@ Now let's launch the application.
 CERT_FILE=/path/to/cert PRIV_KEY=/path/to/priv_key mix run --no-halt
 ```
 
-## Handler callbacks
+### Handler callbacks
 
 If there are no problems with the config and other settings, this will start the application, but it is of no use at this point.
 The reason is that no callback is written in the Handler.
@@ -234,5 +234,4 @@ config :my_app, MyApp.MyHandler,
   enable_dgram: true
 ```
 
-各種コールバックの詳細、ここから呼べる様々な関数について、
-詳しくは[Handler](https://github.com/xflagstudio/requiem/wiki/Handler)を参照してください。
+For more information on the various callbacks and the various functions that can be called from here, see [Handler](https://github.com/xflagstudio/requiem/wiki/Handler).
