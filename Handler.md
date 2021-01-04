@@ -29,13 +29,13 @@ It has a role similar to `GenServer.init/2`, and is called after a successful QU
 
 There are two arguments, [ConnectionState](https://github.com/xflagstudio/requiem/wiki/Handler#connectionstate) and [ClientIndication](https://github.com/xflagstudio/requiem/wiki/Handler#clientindication).
 
-If necessary, you can check the values of the ClientIndication parameters, origin and path, and do whatever you want. In the example above, if the origin is not correct, the connection is disconnected at this point, and if the origin is as expected, the connection is maintained.
+If necessary, you can check the values of the ClientIndication parameters, `origin` and `path`, and do whatever you want. In the example above, if the `origin` is not correct, the connection is disconnected at this point, and if the `origin` is as expected, the connection is maintained.
 
-If WebTransport mode is turned off, the client indication variable will be passed as nil. See the [WebTransport mode](https://github.com/xflagstudio/requiem/wiki/WebTransport) page for details.
+If `WebTransport mode` is turned off, the client indication variable will be passed as nil. See the [WebTransport mode](https://github.com/xflagstudio/requiem/wiki/WebTransport) page for details.
 
-The handling of origin is similar to that of [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) in HTTP.
+The handling of `origin` is similar to that of [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) in HTTP.
 
-path is the part of the URL path specified when this server is accessed.
+`path` is the part of the URL path specified when this server is accessed.
 
 If the URL is `quic-transport://my-service.example.org/foobar`, then the `/foobar` part will be included.
 
