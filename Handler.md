@@ -28,11 +28,17 @@ GenServerのinitに似ている役割を持っています。QUICのハンドシ
 引数が２つあり、[ConnectionState](https://github.com/xflagstudio/requiem/wiki/Handler#connectionstate)と、[ClientIndication](https://github.com/xflagstudio/requiem/wiki/Handler#clientindication)です。
 
 必要ならClientIndicationのパラメータであるoriginとpathの値を確認し、任意の処理を行うことが出来ます。
-上の例ではoriginが正しくなければ、ここで切断し、originが期待通りであれば接続を維持します。
+上の例ではoriginが正しくなければここで切断し、originが期待通りであれば接続を維持するような処理になっています。
 
 WebTransportモードをoffにした場合は、client indicationの部分はnilが渡されます。詳しくは[WebTransport](https://github.com/xflagstudio/requiem/wiki/Handler/)のページを参照してください。
 
+originはHTTPにおける[CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS）と同じような話だと捉えてもらってよいです。
 
+pathはこのサーバーにアクセスされるときに指定されたURLのパスの部分が入ります。
+
+`quic-transport://my-service.example.org/foobar` というURLでアクセスされたとしたら、`/foobar`の部分が入ります。
+
+必要によっては、この値を見て、サービスを分岐させて見ると良いでしょう。
 
 ```elixir
   @callback init(conn :: Requiem.ConnectionState.t(), client :: Requiem.ClientIndication.t()) ::
