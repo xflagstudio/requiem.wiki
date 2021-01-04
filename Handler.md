@@ -23,7 +23,7 @@ def init(conn, client) do
 end
 ```
 
-GenServerのinitに似ている役割を持っています。QUICのハンドシェイクに成功した後に呼ばれます。
+`GenServer.init/2`に似ている役割を持っています。QUICのハンドシェイクに成功した後に呼ばれます。
 
 ### 引数
 
