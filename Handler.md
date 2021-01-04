@@ -324,14 +324,6 @@ def init(conn, client) do
 end
 ```
 
-これは、**WebTransportモード**のときだけ利用されます。
-**WebTransportモード**ではない場合はここには`nil`が渡されます。
-(WebTransportモードについて詳しくは、[Configuration](https://github.com/xflagstudio/requiem/wiki/Configuration)や[WebTransport](https://github.com/xflagstudio/requiem/wiki/WebTransport)を参照してください。)
-
-**WebTransportモード**の場合は、クライアントからstream_idが2のstreamを通して受け取ったデータを自動的にパースし、`init/2`に渡します。
-
-ここで、`origin`や`path`の値をチェックして、問題があれば切断することが出来ます。
-
 This is only used when in WebTransport mode. If you are not in WebTransport mode, nil will be passed here. (For more information about WebTransport mode, please refer to [Configuration](https://github.com/xflagstudio/requiem/wiki/Configuration) and [WebTransport](https://github.com/xflagstudio/requiem/wiki/WebTransport).)
 
 When in WebTransport mode, the data received from the client through the stream with stream_id of 2 is automatically parsed and passed to init/2.
