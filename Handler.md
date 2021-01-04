@@ -142,6 +142,8 @@ end
 
 ### terminate/3
 
+同様にterminate/3という関数もあります。
+
 ```elixir
 @impl Requiem
 def terminate(reason, conn, state) do
@@ -163,9 +165,70 @@ end
 
 ### handle_stream/4
 
+ストリームに受信したデータを処理することが出来る関数です
+
+```elixir
+@impl Requiem
+def handle_stream(stream_id, data, conn, state) do
+
+  case do_something(stream_id, data) do
+    {:ok, good_result} -> {:ok, conn, state}
+    {:error, :bad_result} -> {:stop, 400, :bad_request}
+  end
+
+end
+```
+
+#### Arguments
+
+connとstateはもう見慣れたと思います。最初の２つの引数に指定されたstream_idとデータが渡されます。
+
+#### Response
+
+問題がなければ`{:ok, conn, state}`という形でデータを返してください。
+問題があり、接続を閉じたければ`{:stop, error_code, reason}`という形でデータを返してください。
+
+```elixir
+  @callback handle_stream(
+              stream_id :: non_neg_integer,
+              data :: binary,
+              conn :: Requiem.ConnectionState.t(),
+              state :: any
+            ) ::
+              {:ok, Requiem.ConnectionState.t(), any}
+              | {:ok, Requiem.ConnectionState.t(), any, timeout | :hibernate}
+              | {:stop, non_neg_integer, atom}
+```
+
 ---
 
 ### handle_dgram/3
+
+データグラムとして送信されたデータを扱えます。
+stream_idのようなものが存在しないだけで、それ以外は`handle_stream/4`と同じです
+
+```elixir
+@impl Requiem
+def handle_dgram(data, conn, state) do
+
+  case do_something(stream_id, data) do
+    {:ok, good_result} -> {:ok, conn, state}
+    {:error, :bad_result} -> {:stop, 400, :bad_request}
+  end
+
+end
+```
+
+```elixir
+  @callback handle_dgram(
+              data :: binary,
+              conn :: Requiem.ConnectionState.t(),
+              state :: any
+            ) ::
+              {:ok, Requiem.ConnectionState.t(), any}
+              | {:ok, Requiem.ConnectionState.t(), any, timeout | :hibernate}
+              | {:stop, non_neg_integer, atom}
+```
 
 ---
 
