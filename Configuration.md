@@ -51,10 +51,10 @@ https://docs.rs/quiche/0.6.0/quiche/struct.Config.html
 |initial_max_stream_data_uni|-|
 |initial_max_streams_bidi|-|
 |initial_max_streams_uni|-|
-|ack_delay_exponent|-|
-|max_ack_delay|-|
-|disable_active_migration|-|
-|cc_algorithm_name|reno|
-|enable_hystart|false|
+|[ack_delay_exponent](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_ack_delay_exponent)|3|
+|[max_ack_delay](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_max_ack_delay)|25|
+|[disable_active_migration](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_disable_active_migration)|false|
+|[cc_algorithm_name](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_cc_algorithm_name)|reno|
+|[enable_hystart](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.enable_hystart)|false|
 |[enable_dgram](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.enable_dgram)|false|
 |[dgram_queue_size](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.enable_dgram)|1000|
