@@ -171,6 +171,12 @@ GenServerに慣れた方であれば、おなじみの名前が並んでいま�
 
 また、`handle_dgram/3`によって、受信したデータグラムを扱うことが可能です。送信する場合は`dgram_send/1`を使います。
 
+If you are familiar with GenServer, you will see familiar names in the list. There are some parameters that you may not have seen before, such as `conn` and `client`, but other than that, you can probably guess how it behaves.
+
+You can hook initialization and termination processes with `init/2` and `terminate/3`, and receive inter-process messages with `handle_info/3`, `handle_cast/3`, and `handle_call/4`.
+
+In addition, `handle_dgram/3` can handle received datagrams. To send a datagram, use `dgram_send/1`.
+
 
 ```elixir
 defmodule MyApp.MyHandler do
