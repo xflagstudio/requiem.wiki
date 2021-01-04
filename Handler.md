@@ -3,6 +3,19 @@
 ### init/2
 
 ```elixir
+@impl Requiem
+def init(conn, client) do
+  Logger.debug("new connection is established, connection_id: #{conn.dcid}")
+  if client.origin == "my-origin.example.com" && client.path == "/my_path" do
+    my_state = %{foo: "bar"}
+    {:ok, conn, state}
+  else
+    {:stop, 400, :forbidden}
+  end
+end
+```
+
+```elixir
   @callback init(conn :: Requiem.ConnectionState.t(), client :: Requiem.ClientIndication.t()) ::
               {:ok, Requiem.ConnectionState.t(), any}
               | {:ok, Requiem.ConnectionState.t(), any, timeout | :hibernate}
