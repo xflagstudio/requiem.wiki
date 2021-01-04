@@ -54,7 +54,7 @@
 ### terminate/3
 
 ```elixir
-@type terminate_reason :: :normal | :shutdown | {:shutdown, term} | term
+  @type terminate_reason :: :normal | :shutdown | {:shutdown, term} | term
 
   @callback terminate(
               reason :: terminate_reason,
