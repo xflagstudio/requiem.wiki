@@ -44,7 +44,7 @@ https://docs.rs/quiche/0.6.0/quiche/struct.Config.html
 |[enable_early_data](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.enable_early_data)|false|
 |[application_protos](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_application_protos)|[]|
 |[max_idle_timeout](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_max_idle_timeout)|60_000|
-|[max_udp_payload_size](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_max_udp_payload_size)|65527|
+|[max_udp_payload_size](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_max_udp_payload_size)|1350|
 |[initial_max_data](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_initial_max_data)|0|
 |[initial_max_stream_data_bidi_local](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_initial_max_stream_data_bidi_local)|0|
 |[initial_max_stream_data_bidi_remote](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_initial_max_stream_data_bidi_remote)|0|
