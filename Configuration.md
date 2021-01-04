@@ -33,28 +33,28 @@ So you can check how they works from this site.
 
 https://docs.rs/quiche/0.6.0/quiche/struct.Config.html
 
-|Key|Default|Description|
-|:-|:-|:-|
-|cert_chain|-|file path for cert file|
-|priv_key|-|file path for private-key file|
-|verify_locations_file|-|-|
-|verify_locations_directory|-|-|
-|grease|-|-|
-|verify_peer|false|typically, you don't need to set on server-side|
-|enable_early_data|false|-|
-|application_protos|[]|list of application protocol names|
-|max_idle_timeout|60_000|-|
-|max_udp_payload_size|-|-|
-|initial_max_data|-|-|
-|initial_max_stream_data_bidi_local|-|-|
-|initial_max_stream_data_bidi_remote|-|-|
-|initial_max_stream_data_uni|-|-|
-|initial_max_streams_bidi|-|-|
-|initial_max_streams_uni|-|-|
-|ack_delay_exponent|-|-|
-|max_ack_delay|-|-|
-|disable_active_migration|-|-|
-|cc_algorithm_name|reno|-|
-|enable_hystart|false|-|
-|enable_dgram|false|https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.enable_dgram|
-|dgram_queue_size|1000|https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.enable_dgram|
+|Key|Default|
+|:-|:-|
+|cert_chain|-|
+|priv_key|-|
+|verify_locations_file|-|
+|verify_locations_directory|-|
+|grease|-|
+|verify_peer|false|
+|enable_early_data|false|
+|application_protos|[]|
+|max_idle_timeout|60_000|
+|max_udp_payload_size|-|
+|initial_max_data|-|
+|initial_max_stream_data_bidi_local|-|
+|initial_max_stream_data_bidi_remote|-|
+|initial_max_stream_data_uni|-|
+|initial_max_streams_bidi|-|
+|initial_max_streams_uni|-|
+|ack_delay_exponent|-|
+|max_ack_delay|-|
+|disable_active_migration|-|
+|cc_algorithm_name|reno|
+|enable_hystart|false|
+|[enable_dgram](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.enable_dgram)|false|
+|[dgram_queue_size](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.enable_dgram)|1000|
