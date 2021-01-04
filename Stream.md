@@ -1,6 +1,4 @@
-あとで英語になおす
-
-Streamに関する扱いですが、基本的には、ハンドラ上で`handle_stream/4`コールバック関数と、`stream_send/2`関数を意識するだけです。
+Regarding the handling of streams, basically, we just need to be aware of the `handle_stream/4` callback function and the `stream_send/2` function on the handler.
 
 ```elixir
 @impl Requiem
