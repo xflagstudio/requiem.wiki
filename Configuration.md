@@ -1,5 +1,3 @@
-あとで英語になおす
-
 ## Setup
 
 You can configure the requiem settings in the config file (`config/config.exs`, `config/releases.exs`, etc.) by writing the following
