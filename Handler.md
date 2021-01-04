@@ -313,8 +313,7 @@ In this way, you can access information about the other party's connection.
 
 ## ClientIndication
 
-**ConnectionState**以外にも知っておかなければならないものが一つあります。
-`init/2`の第二引数として渡される**ClientIndication**です。
+In addition to **ConnectionState**, there is one other thing that you need to know. It is the **ClientIndication** passed as the second argument to init/2.
 
 
 ```elixir
