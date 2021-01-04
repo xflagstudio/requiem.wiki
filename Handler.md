@@ -2,7 +2,7 @@
 
 ### init/2
 
-以下の例の確認してください
+以下の例を確認してください
 
 ```elixir
 @impl Requiem
@@ -25,6 +25,8 @@ end
 
 GenServerのinitに似ている役割を持っています。QUICのハンドシェイクに成功した後に呼ばれます。
 
+### 引数
+
 引数が２つあり、[ConnectionState](https://github.com/xflagstudio/requiem/wiki/Handler#connectionstate)と、[ClientIndication](https://github.com/xflagstudio/requiem/wiki/Handler#clientindication)です。
 
 必要ならClientIndicationのパラメータであるoriginとpathの値を確認し、任意の処理を行うことが出来ます。
@@ -39,6 +41,8 @@ pathはこのサーバーにアクセスされるときに指定されたURLの�
 `quic-transport://my-service.example.org/foobar` というURLでアクセスされたとしたら、`/foobar`の部分が入ります。
 
 必要によっては、この値を見て、サービスを分岐させて見ると良いでしょう。
+
+### Response
 
 ```elixir
   @callback init(conn :: Requiem.ConnectionState.t(), client :: Requiem.ClientIndication.t()) ::
@@ -60,6 +64,8 @@ pathはこのサーバーにアクセスされるときに指定されたURLの�
               | {:stop, non_neg_integer, atom}
 ```
 
+---
+
 ### handle_cast/3
 
 ```elixir
@@ -72,6 +78,8 @@ pathはこのサーバーにアクセスされるときに指定されたURLの�
               | {:noreply, Requiem.ConnectionState.t(), any, timeout | :hibernate}
               | {:stop, non_neg_integer, atom}
 ```
+
+---
 
 ### handle_call/4
 
@@ -87,6 +95,8 @@ pathはこのサーバーにアクセスされるときに指定されたURLの�
               | {:stop, non_neg_integer, atom}
 ```
 
+---
+
 ### terminate/3
 
 ```elixir
@@ -99,10 +109,15 @@ pathはこのサーバーにアクセスされるときに指定されたURLの�
             ) :: :ok
 ```
 
+---
+
 ### handle_stream/4
+
+---
 
 ### handle_dgram/3
 
+---
 
 ## Methods
 
