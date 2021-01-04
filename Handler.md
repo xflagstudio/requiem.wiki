@@ -240,6 +240,8 @@ See [Configuration](https://github.com/xflagstudio/requiem/wiki/Configuration) f
 
 ハンドラ内で以下の関数が利用できるようになっています。
 
+---
+
 ### close/0
 
 各コールバックの戻り値で`{:stop, error_code, reason}`を返すことでコネクションの切断は可能ではありますが、
@@ -247,11 +249,17 @@ See [Configuration](https://github.com/xflagstudio/requiem/wiki/Configuration) f
 
 そういう場合にはこの`close`を呼んでください。
 
+---
+
 ### close/2
+
+error_code, reasonを渡せるバージョンのcloseもあります。上のバージョンは正常終了として扱われますが、こちらはアプリケーションエラーを表現できます。
 
 ```elixir
 close(error_code, reason)
 ```
+
+---
 
 ### stream_send/2
 
@@ -264,6 +272,8 @@ stream_send(stream_id, data)
 このように使えますが、stream_idの値には注意してください。
 
 See [Stream](https://github.com/xflagstudio/requiem/wiki/Stream) for details.
+
+---
 
 ### dgram_send/1
 
