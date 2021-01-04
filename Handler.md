@@ -10,7 +10,7 @@ def init(conn, client) do
 
   Logger.debug("new connection is established, connection_id: #{conn.dcid}")
 
-  if client.origin == "my-origin.example.com" && client.path == "/my_path" do
+  if client.origin == "my-origin.example.com" do
 
     my_state = %{path: client.path}
     {:ok, conn, state}
@@ -190,8 +190,8 @@ end
 ```elixir
 @impl Requiem
 def init(conn, client) do
-  if client.origin == "example.org" && client.path == "/service" do
-    my_state = %{}
+  if client.origin == "example.org"  do
+    my_state = %{path: client.path}
     {:ok, conn, my_state}
   else
     {:stop, 400, :shutdown}
