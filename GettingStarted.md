@@ -35,6 +35,7 @@ Make sure that the certificate can be specified via an environment variable.
 import Config
 
 config :my_app, MyApp.MyHandler,
+  host: "0.0,0.0",
   port: 443,
   cert_chain: System.get_env("CERT_FILE"),
   priv_key: System.get_env("PRIV_KEY"),
@@ -161,16 +162,6 @@ defmodule MyApp.MyHandler do
 end
 ```
 
-GenServerに慣れた方であれば、おなじみの名前が並んでいます。
-**conn**や**client**という見たことがないパラメータがありますが、それ以外の部分については、
-どんな挙動をするか想像が付くのではないでしょうか。
-
-`init/2`や`terminate/3`で初期化や終了の処理をフック出来たり、
-`handle_info/3`, `handle_cast/3`, `handle_call/4`でプロセス間メッセージの受信が出来たりします。
-
-
-また、`handle_dgram/3`によって、受信したデータグラムを扱うことが可能です。送信する場合は`dgram_send/1`を使います。
-
 If you are familiar with GenServer, you will see familiar names in the list. There are some parameters that you may not have seen before, such as `conn` and `client`, but other than that, you can probably guess how it behaves.
 
 You can hook initialization and termination processes with `init/2` and `terminate/3`, and receive inter-process messages with `handle_info/3`, `handle_cast/3`, and `handle_call/4`.
@@ -222,10 +213,11 @@ defmodule MyApp.MyHandler do
 end
 ```
 
-データグラムを利用するには、**enable_dgram**のコンフィグをtrueにしておく必要があります
+To use datagrams, you need to set the **enable_dgram** config to true.
 
 ```elixir
 config :my_app, MyApp.MyHandler,
+  host: "0.0,0.0",
   port: 443,
   cert_chain: System.get_env("CERT"),
   priv_key: System.get_env("PRIV_KEY"),
