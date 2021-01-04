@@ -2,8 +2,7 @@
 
 ## Setup
 
-`config/config.exs`や、`config/releases.exs`といったconfigファイルに対し、
-以下のように記述していくことで、requiemの設定を行うことが出来ます。
+You can configure the requiem settings in the config file (`config/config.exs`, `config/releases.exs`, etc.) by writing the following
 
 ```elixir
 config :my_app, MyQuicHandler,
