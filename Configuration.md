@@ -47,10 +47,10 @@ https://docs.rs/quiche/0.6.0/quiche/struct.Config.html
 |max_udp_payload_size|-|
 |initial_max_data|-|
 |initial_max_stream_data_bidi_local|-|
-|initial_max_stream_data_bidi_remote|-|
-|initial_max_stream_data_uni|-|
-|initial_max_streams_bidi|-|
-|initial_max_streams_uni|-|
+|[initial_max_stream_data_bidi_remote](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_initial_max_stream_data_bidi_remote)|0|
+|[initial_max_stream_data_uni](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_initial_max_stream_data_uni)|0|
+|[initial_max_streams_bidi](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_initial_max_streams_bidi)|0|
+|[initial_max_streams_uni](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_initial_max_streams_uni)|0|
 |[ack_delay_exponent](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_ack_delay_exponent)|3|
 |[max_ack_delay](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_max_ack_delay)|25|
 |[disable_active_migration](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_disable_active_migration)|false|
