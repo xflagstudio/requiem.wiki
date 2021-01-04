@@ -35,7 +35,6 @@ https://docs.rs/quiche/0.6.0/quiche/struct.Config.html
 
 |Key|Default|Description|
 |:-|:-|:-|
-|dgram_queue_size|1000|-|
 |cert_chain|-|file path for cert file|
 |priv_key|-|file path for private-key file|
 |verify_locations_file|-|-|
@@ -58,3 +57,4 @@ https://docs.rs/quiche/0.6.0/quiche/struct.Config.html
 |cc_algorithm_name|reno|-|
 |enable_hystart|false|-|
 |enable_dgram|false|-|
+|dgram_queue_size|1000|-|
