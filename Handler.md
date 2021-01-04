@@ -4,13 +4,64 @@
 
 ### init/2
 
+```elixir
+  @callback init(conn :: Requiem.ConnectionState.t(), client :: Requiem.ClientIndication.t()) ::
+              {:ok, Requiem.ConnectionState.t(), any}
+              | {:ok, Requiem.ConnectionState.t(), any, timeout | :hibernate}
+              | {:stop, non_neg_integer, atom}
+```
+
 ### handle_info/3
+
+```elixir
+  @callback handle_info(
+              request :: term,
+              conn :: Requiem.ConnectionState.t(),
+              state :: any
+            ) ::
+              {:noreply, Requiem.ConnectionState.t(), any}
+              | {:noreply, Requiem.ConnectionState.t(), any, timeout | :hibernate}
+              | {:stop, non_neg_integer, atom}
+```
 
 ### handle_cast/3
 
+```elixir
+  @callback handle_cast(
+              request :: term,
+              conn :: Requiem.ConnectionState.t(),
+              state :: any
+            ) ::
+              {:noreply, Requiem.ConnectionState.t(), any}
+              | {:noreply, Requiem.ConnectionState.t(), any, timeout | :hibernate}
+              | {:stop, non_neg_integer, atom}
+```
+
 ### handle_call/4
 
+```elixir
+  @callback handle_call(
+              request :: term,
+              from :: pid,
+              conn :: Requiem.ConnectionState.t(),
+              state :: any
+            ) ::
+              {:noreply, Requiem.ConnectionState.t(), any}
+              | {:noreply, Requiem.ConnectionState.t(), any, timeout | :hibernate}
+              | {:stop, non_neg_integer, atom}
+```
+
 ### terminate/3
+
+```elixir
+@type terminate_reason :: :normal | :shutdown | {:shutdown, term} | term
+
+  @callback terminate(
+              reason :: terminate_reason,
+              conn :: Requiem.ConnectionState.t(),
+              state :: any
+            ) :: :ok
+```
 
 ### handle_stream/4
 
