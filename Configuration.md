@@ -13,7 +13,6 @@ config :my_app, MyQuicHandler,
 
 ## Parameters
 
-以下のようなパラメータが存在します
 
 |Key|Default|Description|
 |:-|:-|:-|
