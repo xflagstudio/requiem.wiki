@@ -133,6 +133,8 @@ end
             ) ::
               {:noreply, Requiem.ConnectionState.t(), any}
               | {:noreply, Requiem.ConnectionState.t(), any, timeout | :hibernate}
+              | {:reply, any, Requiem.ConnectionState.t(), any}
+              | {:reply, any, Requiem.ConnectionState.t(), any, timeout | :hibernate}
               | {:stop, non_neg_integer, atom}
 ```
 
@@ -147,7 +149,7 @@ end
               reason :: terminate_reason,
               conn :: Requiem.ConnectionState.t(),
               state :: any
-            ) :: :ok
+            ) :: any
 ```
 
 ---
