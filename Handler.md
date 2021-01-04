@@ -2,7 +2,7 @@
 
 ### init/2
 
-以下の例を確認してください
+Check out the following example
 
 ```elixir
 @impl Requiem
