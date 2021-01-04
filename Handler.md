@@ -42,7 +42,7 @@ pathはこのサーバーにアクセスされるときに指定されたURLの�
 
 必要によっては、この値を見て、サービスを分岐させて見ると良いでしょう。
 
-### Response
+### Return value
 
 特に問題が無ければ、`{:ok, conn, state}`のように値を返してください。自由にstateを作って渡すところは、`GenServer.init/1`と同じです。
 違うのはConnectionStateの構造体も一緒に引き回すということだけです。
@@ -183,7 +183,7 @@ end
 
 connとstateはもう見慣れたと思います。最初の２つの引数に指定されたstream_idとデータが渡されます。
 
-#### Response
+#### Return value
 
 問題がなければ`{:ok, conn, state}`という形でデータを返してください。
 問題があり、接続を閉じたければ`{:stop, error_code, reason}`という形でデータを返してください。
@@ -219,6 +219,10 @@ def handle_dgram(data, conn, state) do
 end
 ```
 
+enable_dgramのconfigが指定されている必要があります。
+
+See [Configuration](https://github.com/xflagstudio/requiem/wiki/Configuration) for details.
+
 ```elixir
   @callback handle_dgram(
               data :: binary,
@@ -234,13 +238,44 @@ end
 
 ## Methods
 
+ハンドラ内で以下の関数が利用できるようになっています。
+
 ### close/0
+
+各コールバックの戻り値で`{:stop, error_code, reason}`を返すことでコネクションの切断は可能ではありますが、
+コールバックのタイミングとは別の非同期の処理の中で切断をしたいときがあるでしょう。
+
+そういう場合にはこの`close`を呼んでください。
 
 ### close/2
 
+```elixir
+close(error_code, reason)
+```
+
 ### stream_send/2
 
-### dgram_send/2
+ストリームを通して、クライアントにデータを送信したいときに使います
+
+```elixir
+stream_send(stream_id, data)
+```
+
+このように使えますが、stream_idの値には注意してください。
+
+See [Stream](https://github.com/xflagstudio/requiem/wiki/Stream) for details.
+
+### dgram_send/1
+
+ストリームではなくデータグラムを送信したいときに使えます。
+
+enable_dgramのconfigが指定されている必要があります。
+
+See [Configuration](https://github.com/xflagstudio/requiem/wiki/Configuration) for details.
+
+```elixir
+dgram_send(data)
+```
 
 ---
 
