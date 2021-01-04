@@ -58,7 +58,22 @@ pathはこのサーバーにアクセスされるときに指定されたURLの�
               | {:stop, non_neg_integer, atom}
 ```
 
+---
+
 ### handle_info/3
+
+こちらも例を見れば何となく理解できるかと思います。
+
+```elixir
+@impl Requiem
+def handle_info({:my_event, my_param}, conn, state) do
+   do_something(my_param)
+  {:noreply, conn, state}
+end
+```
+
+ConnectionStateの構造体を引き回す以外は、ほぼGenServer.handle_info/2と同じようなものだと思ってください。
+このプロセスがメッセージを受信したときに呼ばれます。
 
 ```elixir
   @callback handle_info(
