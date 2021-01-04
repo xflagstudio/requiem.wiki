@@ -2,6 +2,8 @@
 
 ### init/2
 
+以下の例の確認してください
+
 ```elixir
 @impl Requiem
 def init(conn, client) do
@@ -20,6 +22,10 @@ def init(conn, client) do
   end
 end
 ```
+
+GenServerのinitに似ている役割を持っています。QUICのハンドシェイクに成功した後に呼ばれます。
+
+引数が２つあり、[ConnectionState](https://github.com/xflagstudio/requiem/wiki/Handler#connectionstate)と、[ClientIndication](https://github.com/xflagstudio/requiem/wiki/Handler#clientindication)です。
 
 ```elixir
   @callback init(conn :: Requiem.ConnectionState.t(), client :: Requiem.ClientIndication.t()) ::
