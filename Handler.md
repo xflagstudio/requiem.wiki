@@ -27,20 +27,19 @@ It has a role similar to `GenServer.init/2`, and is called after a successful QU
 
 ### Arguments
 
-引数が２つあり、[ConnectionState](https://github.com/xflagstudio/requiem/wiki/Handler#connectionstate)と、[ClientIndication](https://github.com/xflagstudio/requiem/wiki/Handler#clientindication)です。
+There are two arguments, [ConnectionState](https://github.com/xflagstudio/requiem/wiki/Handler#connectionstate) and [ClientIndication](https://github.com/xflagstudio/requiem/wiki/Handler#clientindication).
 
-必要ならClientIndicationのパラメータであるoriginとpathの値を確認し、任意の処理を行うことが出来ます。
-上の例ではoriginが正しくなければここで切断し、originが期待通りであれば接続を維持するような処理になっています。
+If necessary, you can check the values of the ClientIndication parameters, origin and path, and do whatever you want. In the example above, if the origin is not correct, the connection is disconnected at this point, and if the origin is as expected, the connection is maintained.
 
-WebTransportモードをoffにした場合は、client indicationの部分はnilが渡されます。詳しくは[WebTransport](https://github.com/xflagstudio/requiem/wiki/Handler/)のページを参照してください。
+If WebTransport mode is turned off, the client indication variable will be passed as nil. See the [WebTransport mode](https://github.com/xflagstudio/requiem/wiki/WebTransport) page for details.
 
-originの扱いは、HTTPにおける[CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) と同じような話だと捉えてもらってよいです。
+The handling of origin is similar to that of [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) in HTTP.
 
-pathはこのサーバーにアクセスされるときに指定されたURLのパスの部分が入ります。
+path is the part of the URL path specified when this server is accessed.
 
-`quic-transport://my-service.example.org/foobar` というURLでアクセスされたとしたら、`/foobar`の部分が入ります。
+If the URL is `quic-transport://my-service.example.org/foobar`, then the `/foobar` part will be included.
 
-必要によっては、この値を見て、サービスを分岐させて見ると良いでしょう。
+You may want to look at this value to see if you can branch the service if necessary.
 
 ### Return value
 
