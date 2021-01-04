@@ -26,20 +26,19 @@ Here are two utilities.
 
 ## Requiem.StreamId
 
-以下のようにして、stream_idの性質をチェックすることが可能です。
+It is possible to check the nature of the stream_id in the following way.
+
+- `bidi` means `bidirectional`
+- `uni` means `unidirectional`
 
 ```elixir
-# 双方向かどうかを確認
 Requiem.StreamId.is_bidi?(stream_id)
-# 単方向かどうかを確認
 Requiem.StreamId.is_uni?(stream_id)
-# サーバーが作ったものかどうかを確認
 Requiem.StreamId.is_server_initiated?(stream_id)
-# クライアントが作ったものかどうかを確認
 Requiem.StreamId.is_client_initiated?(stream_id)
 ```
 
-読み込みが出来るか、書き込みが出来るかを知りたいだけなら、以下のようにも書くことができます。
+If you just want to know if it can be read or written, you can also write the following.
 
 ```elixir
 Requiem.StreamId.is_readable?(stream_id)
