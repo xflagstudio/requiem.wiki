@@ -25,7 +25,11 @@ config :my_app, MyQuicHandler,
 |dispatcher_pool_size|10|-|
 |token_secret|random 16 bytes|-|
 |connection_id_secret|random 32 bytes|-|
-
+|stream_buffer_pool_size|10|-|
+|stream_buffer_size|1024 * 1024|-|
+|allow_address_routing|false|-|
+|socket_event_capacity|1024|-|
+|socket_polling_timeout|100|-|
 
 Each of parameters in following table corresponds to quiche::Config.
 So you can check how they works from this site.
@@ -34,7 +38,7 @@ https://docs.rs/quiche/0.6.0/quiche/struct.Config.html
 
 |Key|Default|Description|
 |:-|:-|:-|
-|dgram_queue_size|100|-|
+|dgram_queue_size|1000|-|
 |cert_chain|nil|file path for cert file|
 |priv_key|-|file path for private-key file|
 |verify_locations_file|-|-|
@@ -43,7 +47,7 @@ https://docs.rs/quiche/0.6.0/quiche/struct.Config.html
 |verify_peer|false|typically, you don't need to set on server-side|
 |enable_early_data|false|-|
 |application_protos|[]|list of application protocol names|
-|max_idle_timeout|-|-|
+|max_idle_timeout|60_000|-|
 |max_udp_payload_size|-|-|
 |initial_max_data|-|-|
 |initial_max_stream_data_bidi_local|-|-|
