@@ -26,7 +26,7 @@ If you are not in WebTransport mode, you have to set any value by yourself.
 ### How to handle a Stream with an ID of 2
 
 In WebTransport, the client is supposed to create a stream with ID 2 and send `ClientIndication(origin, path)` to it.
-When requiem is running in WebTransport mode, it automatically controls the incoming data in this stream and passes the parsed data as `ClientIndication` to the handle_init function of the handler.
+When requiem is running in WebTransport mode, it automatically controls the incoming data in this stream and passes the parsed data as `ClientIndication` to the `handle_init` function of the handler.
 
 ---
 
