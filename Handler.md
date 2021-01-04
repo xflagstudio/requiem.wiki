@@ -332,6 +332,12 @@ end
 
 ここで、`origin`や`path`の値をチェックして、問題があれば切断することが出来ます。
 
+This is only used when in WebTransport mode. If you are not in WebTransport mode, nil will be passed here. (For more information about WebTransport mode, please refer to [Configuration](https://github.com/xflagstudio/requiem/wiki/Configuration) and [WebTransport](https://github.com/xflagstudio/requiem/wiki/WebTransport).)
+
+When in WebTransport mode, the data received from the client through the stream with stream_id of 2 is automatically parsed and passed to init/2.
+
+Here, you can check the values of origin and path, and disconnect if there is a problem.
+
 ```elixir
 @impl Requiem
 def init(conn, client) do
