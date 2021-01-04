@@ -74,7 +74,7 @@ defmodule MyApp do
 end
 ```
 
-それではアプリケーションを起動してみましょう。
+Now let's launch the application.
 
 ```elixir
 CERT_FILE=/path/to/cert PRIV_KEY=/path/to/priv_key mix run --no-halt
