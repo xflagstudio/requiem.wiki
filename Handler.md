@@ -12,7 +12,7 @@ def init(conn, client) do
 
   if client.origin == "my-origin.example.com" && client.path == "/my_path" do
 
-    my_state = %{foo: "bar"}
+    my_state = %{path: client.path}
     {:ok, conn, state}
 
   else
@@ -26,6 +26,13 @@ end
 GenServerのinitに似ている役割を持っています。QUICのハンドシェイクに成功した後に呼ばれます。
 
 引数が２つあり、[ConnectionState](https://github.com/xflagstudio/requiem/wiki/Handler#connectionstate)と、[ClientIndication](https://github.com/xflagstudio/requiem/wiki/Handler#clientindication)です。
+
+必要ならClientIndicationのパラメータであるoriginとpathの値を確認し、任意の処理を行うことが出来ます。
+上の例ではoriginが正しくなければ、ここで切断し、originが期待通りであれば接続を維持します。
+
+WebTransportモードをoffにした場合は、client indicationの部分はnilが渡されます。詳しくは[WebTransport](https://github.com/xflagstudio/requiem/wiki/Handler/)のページを参照してください。
+
+
 
 ```elixir
   @callback init(conn :: Requiem.ConnectionState.t(), client :: Requiem.ClientIndication.t()) ::
