@@ -120,7 +120,7 @@ def handle_call({:my_event, my_param}, from, conn, state) do
 end
 ```
 
-こちらも上記のhandle_info/2やhandle_cast/2と同様です。
+This is also the same as `handle_info/2` and `handle_cast/2` above.
 
 ```elixir
   @callback handle_call(
@@ -140,7 +140,7 @@ end
 
 ### terminate/3
 
-同様にterminate/3という関数もあります。
+Similarly, there is a function called `terminate/3`.
 
 ```elixir
 @impl Requiem
@@ -163,7 +163,7 @@ end
 
 ### handle_stream/4
 
-ストリームに受信したデータを処理することが出来る関数です
+A function that can process data received in a stream.
 
 ```elixir
 @impl Requiem
@@ -179,12 +179,12 @@ end
 
 #### Arguments
 
-connとstateはもう見慣れたと思います。最初の２つの引数に指定されたstream_idとデータが渡されます。
+You may be familiar with `conn` and `state` by now. The `stream_id` and `data` specified in the first two arguments are passed.
 
 #### Return value
 
-問題がなければ`{:ok, conn, state}`という形でデータを返してください。
-問題があり、接続を閉じたければ`{:stop, error_code, reason}`という形でデータを返してください。
+If there is no problem, return data in the form of `{:ok, conn, state}`.
+If there is a problem and you want to close the connection, return data in the form of `{:stop, error_code, reason}`.
 
 ```elixir
   @callback handle_stream(
