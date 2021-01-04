@@ -90,6 +90,8 @@ end
 
 ### handle_cast/3
 
+こちらも上記のhandle_info/2と同じように、対応するGenServer.handle_cast/2とほぼ同じ役割の関数だと考えてください。
+
 ```elixir
 @impl Requiem
 def handle_cast({:my_event, my_param}, conn, state) do
@@ -97,8 +99,6 @@ def handle_cast({:my_event, my_param}, conn, state) do
   {:noreply, conn, state}
 end
 ```
-
-こちらも上記のhandle_info/2と同じように、対応するGenServer.handle_cast/2とほぼ同じ役割の関数だと考えてくささい。
 
 ```elixir
   @callback handle_cast(
@@ -141,6 +141,13 @@ end
 ---
 
 ### terminate/3
+
+```elixir
+@impl Requiem
+def terminate(reason, conn, state) do
+  :ok
+end
+```
 
 ```elixir
   @type terminate_reason :: :normal | :shutdown | {:shutdown, term} | term
