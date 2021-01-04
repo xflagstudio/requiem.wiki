@@ -72,7 +72,7 @@ def handle_info({:my_event, my_param}, conn, state) do
 end
 ```
 
-ConnectionStateの構造体を引き回す以外は、ほぼGenServer.handle_info/2と同じようなものだと思ってください。
+引数とレスポンスに、ConnectionStateの構造体を引き回す以外は、ほぼGenServer.handle_info/2と同じようなものだと思ってください。
 このプロセスがメッセージを受信したときに呼ばれます。
 
 ```elixir
@@ -91,6 +91,16 @@ ConnectionStateの構造体を引き回す以外は、ほぼGenServer.handle_inf
 ### handle_cast/3
 
 ```elixir
+@impl Requiem
+def handle_cast({:my_event, my_param}, conn, state) do
+   do_something(my_param)
+  {:noreply, conn, state}
+end
+```
+
+こちらも上記のhandle_info/2と同じように、対応するGenServer.handle_cast/2とほぼ同じ役割の関数だと考えてくささい。
+
+```elixir
   @callback handle_cast(
               request :: term,
               conn :: Requiem.ConnectionState.t(),
@@ -104,6 +114,15 @@ ConnectionStateの構造体を引き回す以外は、ほぼGenServer.handle_inf
 ---
 
 ### handle_call/4
+
+```elixir
+@impl Requiem
+def handle_call({:my_event, my_param}, from, conn, state) do
+  {:reply, conn, state}
+end
+```
+
+こちらも上記のhandle_info/2やhandle_cast/2と同様です。
 
 ```elixir
   @callback handle_call(
