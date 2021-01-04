@@ -44,6 +44,13 @@ pathはこのサーバーにアクセスされるときに指定されたURLの�
 
 ### Response
 
+特に問題が無ければ、`{:ok, conn, state}`のように値を返してください。自由にstateを作って渡すところは、`GenServer.init/1`と同じです。
+違うのはConnectionStateの構造体も一緒に引き回すということだけです。
+
+問題があって接続をここで遮断したい場合は`{:stop, error_code, reason}`という形のデータを返します。
+
+ここで使われたerror_codeとreasonは、クライアントに対して送信する`CLOSE FRAME`に使われます。
+
 ```elixir
   @callback init(conn :: Requiem.ConnectionState.t(), client :: Requiem.ClientIndication.t()) ::
               {:ok, Requiem.ConnectionState.t(), any}
