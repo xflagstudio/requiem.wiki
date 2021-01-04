@@ -47,10 +47,8 @@ Requiem.StreamId.is_writable?(stream_id)
 
 ## Requiem.ConenctionState
 
-`create_new_stream_id/2`を利用することで、
-適切なstream_idを新規に生成することが可能です。
-
-第二引数には、双方向なら`:bidi`, 単方向なら`:uni`を指定します。
+You can use `create_new_stream_id/2` to create a new stream_id as appropriate.
+The second argument is `:bidi` for bidirectional, or `:uni` for unidirectional.
 
 ```elixir
 @impl Requiem
