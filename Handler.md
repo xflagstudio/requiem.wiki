@@ -202,8 +202,7 @@ If there is a problem and you want to close the connection, return data in the f
 
 ### handle_dgram/3
 
-データグラムとして送信されたデータを扱えます。
-stream_idのようなものが存在しないだけで、それ以外は`handle_stream/4`と同じです
+It can handle data sent as datagrams. It is the same as `handle_stream/4` except that there is no such thing as a stream_id.
 
 ```elixir
 @impl Requiem
@@ -217,7 +216,7 @@ def handle_dgram(data, conn, state) do
 end
 ```
 
-enable_dgramのconfigが指定されている必要があります。
+The config of `enable_dgram` must be set.
 
 See [Configuration](https://github.com/xflagstudio/requiem/wiki/Configuration) for details.
 
@@ -236,22 +235,21 @@ See [Configuration](https://github.com/xflagstudio/requiem/wiki/Configuration) f
 
 ## Methods
 
-ハンドラ内で以下の関数が利用できるようになっています。
-
+The following functions are available in your handler.
 ---
 
 ### close/0
 
-各コールバックの戻り値で`{:stop, error_code, reason}`を返すことでコネクションの切断は可能ではありますが、
-コールバックのタイミングとは別の非同期の処理の中で切断をしたいときがあるでしょう。
+It is possible to disconnect by returning `{:stop, error_code, reason}` in the return value of each callback.
+However, there may be times when you want to disconnect in an asynchronous process other than the callback timing.
 
-そういう場合にはこの`close`を呼んでください。
+In such a case, call this `close` function.
 
 ---
 
 ### close/2
 
-error_code, reasonを渡せるバージョンのcloseもあります。上のバージョンは正常終了として扱われますが、こちらはアプリケーションエラーを表現できます。
+There is also a version of close where `error_code` and `reason` can be passed. The above version is treated as a normal close, but this version can express an application error.
 
 ```elixir
 close(error_code, reason)
@@ -261,13 +259,13 @@ close(error_code, reason)
 
 ### stream_send/2
 
-ストリームを通して、クライアントにデータを送信したいときに使います
+Use this when you want to send data to a client through a stream.
 
 ```elixir
 stream_send(stream_id, data)
 ```
 
-このように使えますが、stream_idの値には注意してください。
+You can use it this way, but be careful about the value of stream_id.
 
 See [Stream](https://github.com/xflagstudio/requiem/wiki/Stream) for details.
 
@@ -275,9 +273,9 @@ See [Stream](https://github.com/xflagstudio/requiem/wiki/Stream) for details.
 
 ### dgram_send/1
 
-ストリームではなくデータグラムを送信したいときに使えます。
+This can be used when you want to send a datagram instead of a stream.
 
-enable_dgramのconfigが指定されている必要があります。
+The config of `enable_dgram` must be set.
 
 See [Configuration](https://github.com/xflagstudio/requiem/wiki/Configuration) for details.
 
