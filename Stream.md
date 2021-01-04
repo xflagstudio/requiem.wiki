@@ -24,8 +24,6 @@ If you try to send data from the server side using send_stream through a unidire
 
 Here are two utilities.
 
-Translated with www.DeepL.com/Translator (free version)
-
 ## Requiem.StreamId
 
 以下のようにして、stream_idの性質をチェックすることが可能です。
