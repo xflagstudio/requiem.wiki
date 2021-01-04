@@ -53,8 +53,7 @@ Set it like this. There are many more parameters for config, but I won't explain
 
 ## Put your handler into your application supervisor
 
-アプリケーションを起動するときに、Supervisorのchild_spec定義の中に
-先程作ったハンドラモジュールを含めておきましょう。
+When you start the application, include the handler module that you just created in the child_spec definition of Supervisor.
 
 `lib/my_app/application.ex`
 
@@ -83,10 +82,10 @@ CERT_FILE=/path/to/cert PRIV_KEY=/path/to/priv_key mix run --no-halt
 
 ## Handler callbacks
 
-configなどの設定値に問題が無ければ、これでアプリケーションが起動しますが、このままでは何の役にも立ちません。
-Handlerにコールバックを記述していないからです。
+If there are no problems with the config and other settings, this will start the application, but it is of no use at this point.
+The reason is that no callback is written in the Handler.
 
-送られてきたデータを標準出力にプリントするだけの実装をしてみましょう。
+Let's try to implement just printing the sent data to the standard output.
 
 `lib/my_app/my_handler.ex`
 
@@ -103,7 +102,7 @@ defmodule MyApp.MyHandler do
 end
 ```
 
-もし、データをそのまま相手に送り返すエコーサーバーが作りたいなら以下のように書くことができます。
+If you want to create an echo server that sends data directly back to the recipient, you can write the following
 
 ```elixir
 defmodule MyApp.MyHandler do
