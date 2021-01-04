@@ -21,13 +21,9 @@ config :my_app, MyQuicHandler,
 |Key|Default|Description|
 |:-|:-|:-|
 |web_transport|true|run as WebTransport or plain QUIC|
+|host|0.0.0.0|host|
 |port|443|UDP port|
-|trace|false|log events on this library code|
-|sender_buffering_interval|0|-|
-|sender_pool_size|10|-|
-|sender_pool_max_overflow|0|-|
 |dispatcher_pool_size|10|-|
-|dispatcher_pool_max_overflow|10|-|
 |token_secret|random 16 bytes|-|
 |connection_id_secret|random 32 bytes|-|
 
