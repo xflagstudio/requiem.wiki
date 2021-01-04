@@ -136,6 +136,7 @@ pathはこのサーバーにアクセスされるときに指定されたURLの�
 
 ### dgram_send/2
 
+---
 
 ## ConnectionState
 
@@ -161,6 +162,8 @@ pathはこのサーバーにアクセスされるときに指定されたURLの�
 - conn.address.port
 
 のように相手の接続に関する情報にアクセスできます。
+
+---
 
 ## ClientIndication
 
