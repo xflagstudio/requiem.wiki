@@ -56,5 +56,5 @@ https://docs.rs/quiche/0.6.0/quiche/struct.Config.html
 |disable_active_migration|-|-|
 |cc_algorithm_name|reno|-|
 |enable_hystart|false|-|
-|enable_dgram|false|-|
-|dgram_queue_size|1000|-|
+|enable_dgram|false|https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.enable_dgram|
+|dgram_queue_size|1000|https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.enable_dgram|
