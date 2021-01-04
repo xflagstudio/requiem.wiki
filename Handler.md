@@ -287,28 +287,27 @@ dgram_send(data)
 
 ## ConnectionState
 
-各コールバックで渡される**conn**の実態は**Requiem.ConnectionState**モジュールで定義されている構造体です。
+The actual state of the `conn` passed in each callback is a structure defined in the Requiem.ConnectionState module.
 
-以下のようなフィールドを持っています
+It has the following fields
 
 - conn.scid
 - conn.dcid
 - conn.odcid
 
-これらはQUICのフレームで利用される接続IDで、クライアントが接続開始の際に指定したものです。
-(サーバー側がクライアントに対して指定したものではありません)
-**odcid**は、retryフレームを利用したトークンによるバリデーションを行う前に指定されたものです。
+These are the connection IDs used in the QUIC frame, and are the ones specified when the connection is initiated.
+`odcid` is what was specified before validation by token using the `retry` frame.
 
-また、相手のAddressを持っています
+It also has the address of the peer.
 
 - conn.address
 
-これはRequiem.Addressモジュールの構造体です。
+This is the structure of the Requiem.Address module.
 
 - conn.address.host
 - conn.address.port
 
-のように相手の接続に関する情報にアクセスできます。
+In this way, you can access information about the other party's connection.
 
 ---
 
