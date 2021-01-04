@@ -43,12 +43,11 @@ You may want to look at this value to see if you can branch the service if neces
 
 ### Return value
 
-特に問題が無ければ、`{:ok, conn, state}`のように値を返してください。自由にstateを作って渡すところは、`GenServer.init/1`と同じです。
-違うのはConnectionStateの構造体も一緒に引き回すということだけです。
+If there are no problems, return a value like `{:ok, conn, state}`. It is the same as `GenServer.init/1` in that you can freely create and return a state. The only difference is that the ConnectionState structure is passed around as well.
 
-問題があって接続をここで遮断したい場合は`{:stop, error_code, reason}`という形のデータを返します。
+If there is a problem and you want to shut down the connection here, it will return data of the form `{:stop, error_code, reason}`.
 
-ここで使われたerror_codeとreasonは、クライアントに対して送信する`CLOSE FRAME`に使われます。
+The error_code and reason used here will be used in the CLOSE FRAME to be sent to the client.
 
 ```elixir
   @callback init(conn :: Requiem.ConnectionState.t(), client :: Requiem.ClientIndication.t()) ::
@@ -61,7 +60,7 @@ You may want to look at this value to see if you can branch the service if neces
 
 ### handle_info/3
 
-こちらも例を見れば何となく理解できるかと思います。
+This one is also somewhat understandable if you look at the example.
 
 ```elixir
 @impl Requiem
@@ -71,8 +70,8 @@ def handle_info({:my_event, my_param}, conn, state) do
 end
 ```
 
-引数とレスポンスに、ConnectionStateの構造体を引き回す以外は、ほぼGenServer.handle_info/2と同じようなものだと思ってください。
-このプロセスがメッセージを受信したときに呼ばれます。
+You can think of it as almost the same as `GenServer.handle_info/2`, except that it pulls around the ConnectionState structure for the arguments and return value.
+This callback is called when the process receives a message.
 
 ```elixir
   @callback handle_info(
@@ -89,7 +88,7 @@ end
 
 ### handle_cast/3
 
-こちらも上記のhandle_info/2と同じように、対応するGenServer.handle_cast/2とほぼ同じ役割の関数だと考えてください。
+As with `handle_info/2` above, you can think of this function as having almost the same role as the corresponding `GenServer.handle_cast/2`.
 
 ```elixir
 @impl Requiem
