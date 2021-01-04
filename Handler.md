@@ -34,7 +34,7 @@ GenServerのinitに似ている役割を持っています。QUICのハンドシ
 
 WebTransportモードをoffにした場合は、client indicationの部分はnilが渡されます。詳しくは[WebTransport](https://github.com/xflagstudio/requiem/wiki/Handler/)のページを参照してください。
 
-originはHTTPにおける[CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS）と同じような話だと捉えてもらってよいです。
+originはHTTPにおける [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS） と同じような話だと捉えてもらってよいです。
 
 pathはこのサーバーにアクセスされるときに指定されたURLのパスの部分が入ります。
 
