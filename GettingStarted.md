@@ -117,10 +117,11 @@ defmodule MyApp.MyHandler do
 end
 ```
 
-ただし、この実装は**stream_id**の値によっては失敗する可能性があります。
-詳しくは[Stream](https://github.com/xflagstudio/requiem/wiki/Stream)を参照してください。
 
-もう少し色々足してみましょう。
+However, this implementation may fail depending on the value of stream_id. See [Stream](https://github.com/xflagstudio/requiem/wiki/Stream) for details.
+
+Let's add a few more things.
+
 
 ```elixir
 defmodule MyApp.MyHandler do
