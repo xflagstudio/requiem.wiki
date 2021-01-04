@@ -25,7 +25,7 @@ end
 
 It has a role similar to `GenServer.init/2`, and is called after a successful QUIC handshake.
 
-### Arguments
+#### Arguments
 
 There are two arguments, [ConnectionState](https://github.com/xflagstudio/requiem/wiki/Handler#connectionstate) and [ClientIndication](https://github.com/xflagstudio/requiem/wiki/Handler#clientindication).
 
@@ -41,7 +41,7 @@ If the URL is `quic-transport://my-service.example.org/foobar`, then the `/fooba
 
 You may want to look at this value to see if you can branch the service if necessary.
 
-### Return value
+#### Return value
 
 If there are no problems, return a value like `{:ok, conn, state}`. It is the same as `GenServer.init/1` in that you can freely create and return a state. The only difference is that the ConnectionState structure is passed around as well.
 
