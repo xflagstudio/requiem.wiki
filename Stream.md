@@ -8,22 +8,23 @@ def handle_stream(stream_id, data, conn, state) do
 end
 ```
 
-ただし、stream_idには気をつける必要があります。
+However, you need to be careful with the stream_id.
 
-上の例は失敗する可能性があります。
+The above example may fail.
 
-stream_idは
+The lower bits of stream_id change under the following conditions.
 
-- clientとserverのどちらが作ったか
-- 双方向か単方向か
+- Whether it was created by the client or the server
+- Bidirectional or unidirectional.
 
-で下位ビットが変わります。
 
-(参照: https://tools.ietf.org/html/draft-ietf-quic-transport-33#section-2.1)
+(See: https://tools.ietf.org/html/draft-ietf-quic-transport-33#section-2.1)
 
-clientが作った単方向ストリームに対して、send_streamでサーバー側からデータを送信しようとすると例外が発生します。
+If you try to send data from the server side using send_stream through a unidirectional stream created by the client, an exception will be thrown.
 
-2つのユーティリティを紹介します。
+Here are two utilities.
+
+Translated with www.DeepL.com/Translator (free version)
 
 ## Requiem.StreamId
 
