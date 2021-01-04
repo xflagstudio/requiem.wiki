@@ -1,5 +1,3 @@
-あとで英語になおす
-
 ## WebTransport
 
 WebTransport mode can be toggled on and off in the configuration.
