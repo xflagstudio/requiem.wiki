@@ -17,7 +17,7 @@ config :my_app, MyQuicHandler,
 |Key|Default|Description|
 |:-|:-|:-|
 |web_transport|true|run as WebTransport or plain QUIC|
-|host|0.0.0.0|host|
+|host|0.0.0.0|The host value to use when opening the UDP port|
 |port|443|UDP port|
 |dispatcher_pool_size|10|-|
 |token_secret|random 16 bytes|-|
