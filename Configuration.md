@@ -18,10 +18,10 @@ config :my_app, MyQuicHandler,
 |:-|:-|:-|
 |web_transport|true|run as WebTransport or plain QUIC|
 |host|0.0.0.0|The host value to use when opening the UDP port|
-|port|443|UDP port|
+|port|443|The port number to use for UDP|
 |dispatcher_pool_size|10|-|
-|token_secret|random 16 bytes|-|
-|connection_id_secret|random 32 bytes|-|
+|token_secret|random 16 bytes|Secret value to be used for encryption when generating retry-token|
+|connection_id_secret|random 32 bytes|This is the secret value used to generate a new SCID for the server based on the DCID value embedded in the header by the client|
 |stream_buffer_pool_size|10|-|
 |stream_buffer_size|1024 * 1024|-|
 |allow_address_routing|false|-|
