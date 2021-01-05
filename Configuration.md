@@ -23,7 +23,6 @@ config :my_app, MyQuicHandler,
 |token_secret|random 16 bytes|Secret value to be used for encryption when generating retry-token|
 |connection_id_secret|random 32 bytes|This is the secret value used to generate a new SCID for the server based on the DCID value embedded in the header by the client|
 |stream_buffer_pool_size|10|-|
-|stream_buffer_size|1024 * 1024|-|
 |allow_address_routing|false|Whether to enable routing to the Connection using the source address when the DCID embedding in the header is omitted|
 |socket_event_capacity|1024|The number of events a socket can get when polling. See [mio::Socket](https://docs.rs/mio/0.6.10/mio/struct.Poll.html#method.poll) for details|
 |socket_polling_timeout|100|Maximum wait time for socket to poll. See [mio::Socket](https://docs.rs/mio/0.6.10/mio/struct.Poll.html#method.poll) for details|
