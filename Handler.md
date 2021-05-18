@@ -257,12 +257,12 @@ close(error_code, reason)
 
 ---
 
-### stream_send/2
+### stream_send/3
 
 Use this when you want to send data to a client through a stream.
 
 ```elixir
-stream_send(stream_id, data)
+stream_send(stream_id, data, fin_stream_flag)
 ```
 
 You can use it this way, but be careful about the value of stream_id.
