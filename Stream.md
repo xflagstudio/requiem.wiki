@@ -3,7 +3,7 @@ Regarding the handling of streams, basically, we just need to be aware of the `h
 ```elixir
 @impl Requiem
 def handle_stream(stream_id, data, conn, state) do
-  stream_send(stream_id, data)
+  stream_send(stream_id, data, false)
   {:ok, conn, state}
 end
 ```
