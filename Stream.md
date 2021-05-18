@@ -54,7 +54,7 @@ The second argument is `:bidi` for bidirectional, or `:uni` for unidirectional.
 @impl Requiem
 def handle_stream(stream_id, data, conn, state) do
   {new_stream_id, new_conn} = Requiem.ConnectionState.create_new_stream_id(conn, :bidi)
-  send_stream(new_stream_id, "Hello")
+  send_stream(new_stream_id, "Hello", false)
   {:ok, new_conn, state}
 end
 ```
