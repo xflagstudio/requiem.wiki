@@ -16,7 +16,7 @@ config :my_app, MyQuicHandler,
 
 |Key|Default|Description|
 |:-|:-|:-|
-|web_transport|true|run as WebTransport or plain QUIC|
+|web_transport|false|run as WebTransport or plain QUIC|
 |host|0.0.0.0|The host value to use when opening the UDP port|
 |port|443|The port number to use for UDP|
 |socket_pool_size|0|Number of sockets you want to create for UDP packet. if set 0, number of CPU is set automatically.|
