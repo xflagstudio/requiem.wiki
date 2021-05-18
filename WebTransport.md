@@ -7,8 +7,6 @@ config :my_app, MyApp.MyHandler,
   web_transport: true
 ```
 
-The default setting is true, so you don't need to set it unless you want to turn it off.
-
 The difference in behavior between WebTransport mode and other modes is shown below.
 
 ---
