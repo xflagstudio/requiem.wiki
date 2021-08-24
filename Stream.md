@@ -1,4 +1,4 @@
-Regarding the handling of streams, basically, we just need to be aware of the `handle_stream/4` callback function and the `stream_send/2` function on the handler.
+Regarding the handling of streams, basically, we just need to be aware of the `handle_stream/4` callback function and the `stream_send/3` function on the handler.
 
 ```elixir
 @impl Requiem
