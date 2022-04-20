@@ -18,7 +18,7 @@ The lower bits of stream_id change under the following conditions.
 - Bidirectional or unidirectional.
 
 
-(See: https://tools.ietf.org/html/draft-ietf-quic-transport-33#section-2.1)
+(See: https://datatracker.ietf.org/doc/html/rfc9000#section-2.1)
 
 If you try to send data from the server side using send_stream through a unidirectional stream created by the client, an exception will be thrown.
 
