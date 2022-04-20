@@ -45,16 +45,26 @@ Requiem.StreamId.is_readable?(stream_id)
 Requiem.StreamId.is_writable?(stream_id)
 ```
 
-## Requiem.ConenctionState
+## Open Stream
 
-You can use `create_new_stream_id/2` to create a new stream_id as appropriate.
-The second argument is `:bidi` for bidirectional, or `:uni` for unidirectional.
+It is also possible to create a new stream on the server side. To do so, use `stream_open/2`.
+
+The first argument is a boolean indicating whether it is bidirectional or not, and the second argument is an arbitrary string to be used for identification or message relay when the result of `stream_open/2` is received in an asynchronous message.
 
 ```elixir
 @impl Requiem
 def handle_stream(stream_id, data, conn, state) do
-  {new_stream_id, new_conn} = Requiem.ConnectionState.create_new_stream_id(conn, :bidi)
-  send_stream(new_stream_id, "Hello", false)
+  stream_open(false, "NEW_UNI_STREAM" <> data)
   {:ok, new_conn, state}
 end
+
+@impl Request
+def handle_info({:stream_open, stream_id, message}, conn, state) do
+  stream_send(stream_id, message, false)
+  {:noreply, conn, state}
+end
 ```
+
+Then, as in the example above, `handle_info` can receive the results of stream_open.
+The newly prepared stream_id is included as an argument, which can be used to send a message to the client using `stream_send`.
+
