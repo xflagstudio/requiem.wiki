@@ -7,8 +7,7 @@ config :my_app, MyQuicHandler,
   port: 443,
   cert_chain: "cert/cert.pem",
   priv_key: "cert/priv.pem",
-  max_idle_timeout: 300000,
-  enable_dgram: true
+  max_idle_timeout: 300000
 ```
 
 ## Parameters
@@ -16,7 +15,6 @@ config :my_app, MyQuicHandler,
 
 |Key|Default|Description|
 |:-|:-|:-|
-|web_transport|false|run as WebTransport or plain QUIC|
 |host|0.0.0.0|The host value to use when opening the UDP port|
 |port|443|The port number to use for UDP|
 |socket_pool_size|0|Number of sockets you want to create for UDP packet. if set 0, number of CPU is set automatically.|
@@ -55,5 +53,4 @@ https://docs.rs/quiche/0.6.0/quiche/struct.Config.html
 |[disable_active_migration](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_disable_active_migration)|true|
 |[cc_algorithm_name](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.set_cc_algorithm_name)|reno|
 |[enable_hystart](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.enable_hystart)|false|
-|[enable_dgram](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.enable_dgram)|false|
 |[dgram_queue_size](https://docs.rs/quiche/0.6.0/quiche/struct.Config.html#method.enable_dgram)|1000|
