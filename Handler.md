@@ -35,13 +35,13 @@ The handling of `origin` is similar to that of [CORS](https://developer.mozilla.
 
 `path` is the part of the URL path specified when this server is accessed.
 
-If the URL is `quic-transport://my-service.example.org/foobar`, then the `/foobar` part will be included.
+If the URL is `https://example.org/foobar`, then the `/foobar` part will be included.
 
 You may want to look at this value to see if you can branch the service if necessary.
 
 `authority` is the set of hostnames and ports specified by the client when accessing this server.
 
-If a connection is made using a URL such as https://example.org:1234/webtransport, it will contain "example.org:1234".
+If a connection is made using a URL such as `https://example.org:1234/webtransport`, it will contain "example.org:1234".
 
 #### Return value
 
