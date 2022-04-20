@@ -27,11 +27,9 @@ It has a role similar to `GenServer.init/2`, and is called after a successful QU
 
 #### Arguments
 
-There are two arguments, [ConnectionState](https://github.com/xflagstudio/requiem/wiki/Handler#connectionstate) and [ClientIndication](https://github.com/xflagstudio/requiem/wiki/Handler#clientindication).
+There are two arguments, [ConnectionState](https://github.com/xflagstudio/requiem/wiki/Handler#connectionstate) and [ConnectRequest](https://github.com/xflagstudio/requiem/wiki/Handler#connectrequest).
 
-If necessary, you can check the values of the ClientIndication parameters, `origin` and `path`, and do whatever you want. In the example above, if the `origin` is not correct, the connection is disconnected at this point, and if the `origin` is as expected, the connection is maintained.
-
-If `WebTransport mode` is turned off, the client indication variable will be passed as nil. See the [WebTransport mode](https://github.com/xflagstudio/requiem/wiki/WebTransport) page for details.
+If necessary, you can check the values of the ConnectRequest parameters, `authority`, `origin` and `path`, and do whatever you want. In the example above, if the `origin` is not correct, the connection is disconnected at this point, and if the `origin` is as expected, the connection is maintained.
 
 The handling of `origin` is similar to that of [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) in HTTP.
 
@@ -40,6 +38,10 @@ The handling of `origin` is similar to that of [CORS](https://developer.mozilla.
 If the URL is `quic-transport://my-service.example.org/foobar`, then the `/foobar` part will be included.
 
 You may want to look at this value to see if you can branch the service if necessary.
+
+`authority` is the set of hostnames and ports specified by the client when accessing this server.
+
+If a connection is made using a URL such as https://example.org:1234/webtransport, it will contain "example.org:1234".
 
 #### Return value
 
