@@ -218,10 +218,6 @@ def handle_dgram(data, conn, state) do
 end
 ```
 
-The config of `enable_dgram` must be set.
-
-See [Configuration](https://github.com/xflagstudio/requiem/wiki/Configuration) for details.
-
 ```elixir
   @callback handle_dgram(
               data :: binary,
@@ -276,10 +272,6 @@ See [Stream](https://github.com/xflagstudio/requiem/wiki/Stream) for details.
 ### dgram_send/1
 
 This can be used when you want to send a datagram instead of a stream.
-
-The config of `enable_dgram` must be set.
-
-See [Configuration](https://github.com/xflagstudio/requiem/wiki/Configuration) for details.
 
 ```elixir
 dgram_send(data)
