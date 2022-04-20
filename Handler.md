@@ -311,9 +311,9 @@ In this way, you can access information about the other party's connection.
 
 ---
 
-## ClientIndication
+## ConnectRequest
 
-In addition to **ConnectionState**, there is one other thing that you need to know. It is the **ClientIndication** passed as the second argument to init/2.
+In addition to **ConnectionState**, there is one other thing that you need to know. It is the **ConnectRequest** passed as the second argument to init/2.
 
 
 ```elixir
@@ -324,11 +324,9 @@ def init(conn, client) do
 end
 ```
 
-This is only used when in WebTransport mode. If you are not in WebTransport mode, nil will be passed here. (For more information about WebTransport mode, please refer to [Configuration](https://github.com/xflagstudio/requiem/wiki/Configuration) and [WebTransport](https://github.com/xflagstudio/requiem/wiki/WebTransport).)
+The set of parameters included when the Client sends a WebTransport connection request.
 
-When in WebTransport mode, the data received from the client through the stream with stream_id of 2 is automatically parsed and passed to init/2.
-
-Here, you can check the values of origin and path, and disconnect if there is a problem.
+Here, you can check the values of **authority**, **path**, and **origin**, and disconnect if there is a problem.
 
 ```elixir
 @impl Requiem
